@@ -1,0 +1,139 @@
+<html>
+  <head>
+    <title>小趴菜</title>
+  </head>
+
+  <body style="text-align: center;margin-top: 50px;">
+
+    <h1>吾皇万岁万岁万万岁</h1>
+
+    <p>陛下龙体安康</p>
+
+    <select id='linkselection' onchange="gotopaga()" style="padding:6px;font-size:16px;">
+        <option value="">请陛下翻牌子</option>
+        <option value="https://www.baidu.com">百度</option>
+        <option value="https://www.doubao.com/">豆包</option>
+        <option value="https://www.bilibili.com/">哔哩哔哩</option>
+        <option value="https://www.zhihu.com/">知乎</option>
+        <option value="https://www.weibo.com/">微博</option>
+        <option value="https://music.163.com">网易云音乐</option>
+        <option value="https://www.douyin.com">抖音</option>
+    </select>
+
+    <br><br>
+    <input type="text" placeholder="没用的输入框" onchange="pianren1()" style="padding:6px;width:200px;">
+
+    <br><br>
+    <button onclick="pianren()">按了也没用的按钮,想不想试试</button>
+
+    <br><br>
+    <p>陛下可否心意一问？</p>
+    <button onclick="loveOk()" style="padding:8px 20px;font-size:16px;">满心欢喜</button>
+    <button id="runBtn" onmouseover="runBtnMove()" style="padding:8px 20px;font-size:16px;margin-left:20px;">并无感觉</button>
+
+    <br><br>
+    <button onclick="randomWish()" style="padding:8px 15px;">抽取专属好运</button>
+
+    <br><br>
+    <script>
+    // 点击音效
+    function clickAudio(){
+        let sound = document.getElementById("clickSound");
+        sound.currentTime = 0;
+        sound.play();
+    }
+
+    // 移动躲避音效
+    function moveAudio(){
+        let sound = document.getElementById("moveSound");
+        sound.currentTime = 0;
+        sound.play();
+    }
+
+    function gotopaga(){
+        var url = document.getElementById("linkselection").value;
+        if(url){
+            window.open(url);
+        }
+    }
+    function pianren1(){
+        alert("真的是没有用的输入框哦，陛下别浪费时间了 (๑•̀ㅂ•́)و✧");
+    }
+
+    function pianren(){
+        alert("恭喜陛下幸运值++ (๑•̀ㅂ•́)و✧顺风顺水，万事如意！");
+    }
+
+    function loveOk(){
+        alert("承蒙陛下厚爱，此生有幸相伴✨");
+    }
+    function runBtnMove(){
+        let x = Math.random() * 500;
+        let y = Math.random() * 400;
+        document.getElementById("runBtn").style.position = "absolute";
+        document.getElementById("runBtn").style.left = x + "px";
+        document.getElementById("runBtn").style.top = y + "px";
+    }
+
+    function randomWish(){
+        let wishArr = [
+            "财源滚滚，富贵绵长",
+            "事事顺心，平安喜乐",
+            "前程似锦，步步高升",
+            "福气满满，好运常伴",
+            "无忧无虑，岁岁安康"
+        ];
+        let idx = Math.floor(Math.random() * wishArr.length);
+        alert(wishArr[idx]);
+    }
+    
+    </script>
+    
+    
+
+  </body>
+
+    <style>
+        body {
+            text-align: center;
+            margin-top: 50px;
+            background-color: #f5f7fa;
+            font-family: "微软雅黑", sans-serif;
+        }
+        h1 {
+            color: #c81623;
+            letter-spacing: 3px;
+        }
+        p {
+            font-size: 17px;
+            color: #333;
+        }
+        select,input {
+            padding: 8px 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+        }
+        button {
+            padding: 9px 20px;
+            font-size: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #409eff;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 5px;
+        }
+        button:hover {
+            background: #2979cb;
+        }
+        #runBtn {
+            background: #ee6a50;
+        }
+        #runBtn:hover {
+            background: #d4543c;
+        }
+    </style>
+</html>
